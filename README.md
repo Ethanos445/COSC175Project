@@ -65,7 +65,7 @@ void comparetoJared(string exercisenames[50], int sets[50], double weights[50][1
     cout << "|============================================|" << endl;
     cout << "|         YOUR STATS vs. JARED'S STATS       |" << endl;
     cout << "|============================================|" << endl << endl;
-    double multiplier =(rand() % 567 + 101)/100.0;
+    double multiplier =(rand() % 567 + 78)/100.0;
     
     for (int x = 0; x < totalexercises; x++) {
     cout << "Exercise: " << exercisenames[x] << endl;;
