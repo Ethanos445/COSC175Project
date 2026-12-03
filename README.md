@@ -22,9 +22,9 @@ int main() {
     cout << "Would you like to start a workout? (Y or N) ";
     cin >> choice;
     
-    else if (toupper(choice) == 'Y') {
+    if (toupper(choice) == 'Y') {
         for (int x = 0; x < 50; x++) {
-            cout << "Enter your excercise: (Enter 'done' to stop)" << endl;
+            cout << "Enter your exercise: (Enter 'done' to stop)" << endl;
             cin >> ws;
             getline(cin, exercisenames[x]);
                 if (exercisenames[x] == "done" || exercisenames[x] == "Done" || exercisenames[x] == "DONE") {
@@ -43,20 +43,20 @@ int main() {
         
         }
     else if (toupper(choice) == 'N') {
-    cout << "Program ended";
-    return 0;
-    }
+        cout << "Program Ended";
+        return 0;
+        }
     else {
-    cout << "Please restart program and enter a valid code";
-    return 0;
-    }
+        cout << "Invalid input, please restart the program";
+        return 0;
+        }
     cout << "Would you like to compare your stats to someone random in the database? (Y or N)" << endl;
     cin >> choice;
     
     if (toupper(choice) == 'Y') {
         comparetoJared(exercisenames, sets, weights, reps, totalexercises);
         }
-    
+    else {
     cout << "Here are the stats for your completed workout:" << endl;
       for (int x = 0; x < totalexercises; x++) {
     cout << "Exercise: " << exercisenames[x] << endl;
@@ -66,14 +66,14 @@ int main() {
             }
         } 
     }
-
+}
    
     
 void comparetoJared(string exercisenames[50], int sets[50], double weights[50][15], int reps[50][15], int totalexercises) {
     cout << "|============================================|" << endl;
     cout << "|         YOUR STATS vs. JARED'S STATS       |" << endl;
     cout << "|============================================|" << endl << endl;
-    double multiplier =(rand() % 567 + 78)/100.0;
+    double multiplier =(rand() % 567 + 101)/100.0;
     
     for (int x = 0; x < totalexercises; x++) {
     cout << "Exercise: " << exercisenames[x] << endl;;
