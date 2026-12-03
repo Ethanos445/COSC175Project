@@ -1,89 +1,34 @@
-//my first C++ program
-#include <iostream>
-#include <iomanip>
-#include <cmath>
-#include <cstdlib>
-#include <ctime>
-#include <string>
-using namespace std; 
+Chasing Jared
 
-void comparetoJared(string excercisenames[50], int sets[50], double weights[50][15], int reps[50][15], int totalexercises);
-int main() {
-    
-   srand(time(0));
-   int totalexercises = 0;
-   string exercisenames[50];
-   double weights[50][15];
-   int sets[50];
-   int reps[50][15];
-   char choice;
-   
-   
-    cout << "Would you like to start a workout? (Y or N) ";
-    cin >> choice;
-    
-    if (toupper(choice) == 'Y') {
-        for (int x = 0; x < 50; x++) {
-            cout << "Enter your exercise: (Enter 'done' to stop)" << endl;
-            cin >> ws;
-            getline(cin, exercisenames[x]);
-                if (exercisenames[x] == "done" || exercisenames[x] == "Done" || exercisenames[x] == "DONE") {
-                    break;
-                    }
-            cout << "Enter your how many sets you did: " << endl;
-            cin >> sets[x];
-            for (int s = 0; s < sets[x]; s++) {
-            cout << "Enter how many reps you did for set number " << (s + 1) << " of " << exercisenames[x] << endl;
-            cin >> reps[x][s];
-            cout << "Enter how much weight you used for set number " << (s + 1) << " of " << exercisenames[x] << endl;
-            cin >> weights[x][s];
-            }
-            totalexercises++;
-            }
-        
-        }
-    else if (toupper(choice) == 'N') {
-        cout << "Program Ended";
-        return 0;
-        }
-    else {
-        cout << "Invalid input, please restart the program";
-        return 0;
-        }
-    cout << "Would you like to compare your stats to someone random in the database? (Y or N)" << endl;
-    cin >> choice;
-    
-    if (toupper(choice) == 'Y') {
-        comparetoJared(exercisenames, sets, weights, reps, totalexercises);
-        }
-    else {
-    cout << "Here are the stats for your completed workout:" << endl;
-      for (int x = 0; x < totalexercises; x++) {
-    cout << "Exercise: " << exercisenames[x] << endl;
-    cout << "Your stats" << endl;
-        for (int s = 0; s < sets[x]; s++){
-            cout << "Set " << (s + 1) << ":" << endl << " You did " << weights[x][s] << "lbs for " << reps[x][s] << " reps" << endl;
-            }
-        } 
-    }
-}
-   
-    
-void comparetoJared(string exercisenames[50], int sets[50], double weights[50][15], int reps[50][15], int totalexercises) {
-    cout << "|============================================|" << endl;
-    cout << "|         YOUR STATS vs. JARED'S STATS       |" << endl;
-    cout << "|============================================|" << endl << endl;
-    double multiplier =(rand() % 567 + 101)/100.0;
-    
-    for (int x = 0; x < totalexercises; x++) {
-    cout << "Exercise: " << exercisenames[x] << endl;;
-    cout << "Your stats" << endl;
-        for (int s = 0; s < sets[x]; s++){
-            cout << "Set " << (s + 1) << ":" << endl << " You did " << weights[x][s] << "lbs for " << reps[x][s] << " reps" << endl;
-            }
-    cout << "Jared's stats" << endl;
-         for (int s = 0; s < sets[x]; s++){
-            cout << "Set " << (s + 1) << ":" << endl << " Jared did " << weights[x][s] * multiplier << "lbs for " << reps[x][s] << " reps" << endl;
-            }
-    }
-    }
+Purpose & Intended Audience
+Chasing Jared is a console based C++ workout tracker designed for lifters looking to compete against an anonymous benchmark rival. Users can log up to 50 different exercises with up to 15 sets per exercise. It racks exact weight and rep numbers for each set before continuing to the next exercise. At the end of a tracking session the user is prompted with the choice to compare their stats to Jared or to just see a workout summary
+
+Selected Course Topics
+1. Arrays (1D & 2D)
+   - string exercisenames[50] and int sets[50] store each exercise name and set count for each
+   - double weights [50][15] and int reps [50][15] store the weight and reps for each individual set using an additional array [s]
+2. Repetition Structures (nested for loops)
+   - The outer loop (for (int x = 0; x < 50; x++)) moves through exercises until the "done" sentinel value is entered
+   - The inner loop (for (int s = 0; s < sets[x]; s++))  collects and prints only the exact number of sets logged for exercise [x]
+3. Functions and Decomposition (void functions)
+   - comparetojared(...) receives all the information from int main() and will generate a random seeded stength multiplier using srand, then gives the user a side-by-side comparison for each lift
+
+How to Compile and Run
+- Use a Local C++ Compiler (C++ shell)
+
+Test Cases & Results
+1. Simple Workout Log |'Y' | 'Bench Press' (3 sets), 'done', 'N' | Logs all 3 sets and prints user workout summary | Printed all 3 sets accurately | Pass |
+2. Invalid Menu Input | 'h' (any input other than 'Y' or 'N') | Displays invalid input message and exits cleanly | Printed 'Invalid input, please restart the program' | Pass |
+3. Immediate Exit | 'N' (or 'n') | Ends program immediately and doesnt for exercises | Printed 'Program Ended' and exited | Pass |
+4. Compare 1 Exercise to Jared | 'Y', 'Bench press' (3 sets), 'done', 'Y' | Displays user stats vs. Jared's multiplied weights | Displayed side-by-side comparison | Pass |
+5. Compare multiple exercises to Jared | 'Y', 'Bench press' (3 sets), 'Squats' (3 sets), 'done', 'Y' | Reads spaces and compares both exercises | Compared both exercises | Pass |
+
+Limitations
+- Fixed Array Capacity | Limited to a maximum of 50 exercises and 15 sets per exercise
+- No Carryover storage | Workout log only exists in memory until the end of the program
+- Simulated Benchmark  | Jared's stats are randomly generated as opposed to pulling from a live database
+
+Acknowledgements
+- Built for COSC175 (General Computer Science)
+- Compiled and tested using C++ Shell (cpp.sh)
+- No external libraries or borrowed code templates were used; all C++ logic was written independently
