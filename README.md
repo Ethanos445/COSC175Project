@@ -22,7 +22,7 @@ int main() {
     cout << "Would you like to start a workout? (Y or N) ";
     cin >> choice;
     
-    if (toupper(choice) == 'Y') {
+    else if (toupper(choice) == 'Y') {
         for (int x = 0; x < 50; x++) {
             cout << "Enter your excercise: (Enter 'done' to stop)" << endl;
             cin >> ws;
@@ -42,8 +42,12 @@ int main() {
             }
         
         }
-    else {
+    else if (toupper(choice) == 'N') {
     cout << "Program ended";
+    return 0;
+    }
+    else {
+    cout << "Please restart program and enter a valid code";
     return 0;
     }
     cout << "Would you like to compare your stats to someone random in the database? (Y or N)" << endl;
