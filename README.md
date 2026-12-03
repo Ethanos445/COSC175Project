@@ -42,6 +42,10 @@ int main() {
             }
         
         }
+    else {
+    cout << "Program ended";
+    return 0;
+    }
     cout << "Would you like to compare your stats to someone random in the database? (Y or N)" << endl;
     cin >> choice;
     
