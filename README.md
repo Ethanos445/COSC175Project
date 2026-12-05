@@ -1,4 +1,4 @@
-Chasing Jared
+Chasing Jared: https://ethanos445.github.io/COSC175Project/ChasingJared.html
 
 Purpose & Intended Audience
 Chasing Jared is a console based C++ workout tracker designed for lifters looking to compete against an anonymous benchmark rival. Users can log up to 50 different exercises with up to 15 sets per exercise. It racks exact weight and rep numbers for each set before continuing to the next exercise. At the end of a tracking session the user is prompted with the choice to compare their stats to Jared or to just see a workout summary
