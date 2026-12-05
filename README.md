@@ -32,3 +32,6 @@ Acknowledgements
 - Built for COSC175 (General Computer Science)
 - Compiled and tested using C++ Shell (cpp.sh)
 - No external libraries or borrowed code templates were used; all C++ logic was written independently
+- C++ program (.cpp) and the project concept, rank system and design decisions are my own work
+- The web version (ChasingJared.html) was written with AI assistance (Claude) from my C++ code
+  and from my written specifications. I directed design and reviewed the result.
